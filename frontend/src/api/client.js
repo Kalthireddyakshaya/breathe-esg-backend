@@ -1,6 +1,7 @@
 import axios from 'axios'
 
-const BASE = import.meta.env.VITE_API_URL || '/api'
+// Localhost/relative path ki badhulu live Render URL ni set chesam
+const BASE = "https://breathe-esg-5i0m.onrender.com/api"
 
 const api = axios.create({ baseURL: BASE })
 

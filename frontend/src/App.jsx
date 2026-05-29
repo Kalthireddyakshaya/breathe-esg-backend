@@ -43,7 +43,9 @@ function ProtectedLayout({ user, onLogout, children }) {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--gray-50)' }}>
       <Nav user={user} onLogout={onLogout} />
-      {children}
+      <div className="page-content">
+        {children}
+      </div>
     </div>
   )
 }
@@ -54,7 +56,14 @@ export default function App() {
 
   useEffect(() => {
     if (localStorage.getItem('access_token')) {
-      getMe().then(r => setUser(r.data)).catch(() => {}).finally(() => setChecked(true))
+      getMe()
+        .then(r => setUser(r.data))
+        .catch(() => {
+          // Token expire aithe clear cheyaliki
+          localStorage.removeItem('access_token')
+          localStorage.removeItem('refresh_token')
+        })
+        .finally(() => setChecked(true))
     } else {
       setChecked(true)
     }

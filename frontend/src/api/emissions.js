@@ -1,7 +1,8 @@
 import axios from 'axios'
 import api from './client'
 
-const BASE = import.meta.env.VITE_API_URL || '/api'
+// Localhost ki badhulu direct ga mee live Render backend URL ni ikkada primary ga pettam
+const BASE = "https://breathe-esg-5i0m.onrender.com/api"
 
 export const login = async (username, password) => {
   const { data } = await axios.post(`${BASE}/auth/token/`, { username, password })
