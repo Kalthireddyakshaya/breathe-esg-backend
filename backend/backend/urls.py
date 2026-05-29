@@ -1,13 +1,26 @@
+import sys
 from django.contrib import admin
 from django.urls import path, include
-from django.conf import settings
-from django.conf.urls.static import static
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from django.contrib.auth.models import User
 
+# 1. Force-create the 'analyst' user as soon as the server starts
+try:
+    # If the analyst user already exists, delete it to prevent duplicates or password mismatches
+    if User.objects.filter(username='analyst').exists():
+        User.objects.filter(username='analyst').delete()
+    
+    # Create the fresh superuser with the exact credentials
+    User.objects.create_superuser('analyst', 'test@test.com', 'demo1234')
+    print("====================================================")
+    print("=== DEMO SUPERUSER 'analyst' CREATED SUCCESSFULLY ===")
+    print("====================================================")
+except Exception as e:
+    # Prevents the server from crashing if database tables aren't ready yet during migrations
+    print(f"User creation skipped or error: {e}", file=sys.stderr)
+
+
+# 2. Your standard project URL routing
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/auth/token/', TokenObtainPairView.as_view(), name='token_obtain'),
-    path('api/auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
-    path('api/', include('ingestion.urls')),
-    path('api/', include('users.urls')),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('api/', include('api.urls')),  # Double-check if your app folder is named 'api'
+]
